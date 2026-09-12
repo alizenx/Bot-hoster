@@ -1,15 +1,4 @@
-# Deploying on Render (with MongoDB)
-
-## What changed
-- `sqlite3` (a local file `bot_data.db`) is replaced with **MongoDB** (via `pymongo`).
-  Render's disks are ephemeral/redeploy-wiped, so a MongoDB Atlas (or any hosted Mongo)
-  database is what actually survives restarts and redeploys.
-- The bot token / owner ID / admin ID / username / channel are now read from
-  **environment variables**, with the old hardcoded values kept only as a local
-  fallback. Never leave a real bot token hardcoded in code you deploy publicly —
-  rotate the token in @BotFather since the one in this file was exposed.
-- The Termux DNS auto-patch for hosted bots is untouched — it only fires when the
-  path `/data/data/com.termux` exists, so it's a no-op on Render.
+Deploy Proces
 
 ## 1. Get a MongoDB connection string
 Easiest free option: [MongoDB Atlas](https://www.mongodb.com/atlas) → create a free
