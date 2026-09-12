@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+# -*- Oh Shit buddy -*-
 import telebot
 import subprocess
 import os
@@ -49,9 +49,9 @@ def keep_alive():
 # On Render, set these as Environment Variables in the service dashboard
 # (Settings -> Environment). The literal values below are only used as a
 # local/Termux fallback if the env var isn't set.
-TOKEN = os.environ.get('BOT_TOKEN', '8719412120:AAH6gfT2-bjwLR7kaFFHm6traO5J7OOe8y4')
-OWNER_ID = int(os.environ.get('OWNER_ID', '8631530135'))
-ADMIN_ID = int(os.environ.get('ADMIN_ID', '8631530135'))
+TOKEN = os.environ.get('BOT_TOKEN', '')
+OWNER_ID = int(os.environ.get('OWNER_ID', ''))
+ADMIN_ID = int(os.environ.get('ADMIN_ID', ''))
 YOUR_USERNAME = os.environ.get('YOUR_USERNAME', '@eoruo') # Without the leading @ where used as a link
 UPDATE_CHANNEL = os.environ.get('UPDATE_CHANNEL', '@eskpt')
 
@@ -68,8 +68,8 @@ IS_TERMUX = os.path.exists('/data/data/com.termux')
 # --- MongoDB Setup (replaces the old sqlite3 file DB) ---
 # On Render, set MONGO_URI as an Environment Variable, e.g. an Atlas SRV string:
 # mongodb+srv://user:pass@cluster.mongodb.net/?retryWrites=true&w=majority
-MONGO_URI = os.environ.get('MONGO_URI', 'mongodb://localhost:27017')
-MONGO_DB_NAME = os.environ.get('MONGO_DB_NAME', 'telegram_bot_hoster')
+MONGO_URI = os.environ.get('MONGO_URI', '')
+MONGO_DB_NAME = os.environ.get('MONGO_DB_NAME', '')
 
 try:
     mongo_client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=10000)
