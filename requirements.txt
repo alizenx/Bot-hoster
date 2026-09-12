@@ -1,5 +1,6 @@
 pyTelegramBotAPI
 Flask
+waitress
 psutil
 requests
 pymongo
