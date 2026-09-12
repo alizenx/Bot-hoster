@@ -49,9 +49,9 @@ def keep_alive():
 # On Render, set these as Environment Variables in the service dashboard
 # (Settings -> Environment). The literal values below are only used as a
 # local/Termux fallback if the env var isn't set.
-TOKEN = os.environ.get('BOT_TOKEN', '')
-OWNER_ID = int(os.environ.get('OWNER_ID', ''))
-ADMIN_ID = int(os.environ.get('ADMIN_ID', ''))
+TOKEN = os.environ.get('BOT_TOKEN', '8735710065:AAHUDOxzOtAkLiCNQF9zWw_Kwa5hSuUQUuY')
+OWNER_ID = int(os.environ.get('OWNER_ID', '8536019525'))
+ADMIN_ID = int(os.environ.get('ADMIN_ID', '8536019525'))
 YOUR_USERNAME = os.environ.get('YOUR_USERNAME', '@eoruo') # Without the leading @ where used as a link
 UPDATE_CHANNEL = os.environ.get('UPDATE_CHANNEL', '@eskpt')
 
@@ -68,8 +68,8 @@ IS_TERMUX = os.path.exists('/data/data/com.termux')
 # --- MongoDB Setup (replaces the old sqlite3 file DB) ---
 # On Render, set MONGO_URI as an Environment Variable, e.g. an Atlas SRV string:
 # mongodb+srv://user:pass@cluster.mongodb.net/?retryWrites=true&w=majority
-MONGO_URI = os.environ.get('MONGO_URI', '')
-MONGO_DB_NAME = os.environ.get('MONGO_DB_NAME', '')
+MONGO_URI = os.environ.get('MONGO_URI', 'mongodb+srv://Eratri:eratri@cluster0.zippnsi.mongodb.net/?appName=Cluster0')
+MONGO_DB_NAME = os.environ.get('MONGO_DB_NAME', 'Eratri')
 
 try:
     mongo_client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=10000)
