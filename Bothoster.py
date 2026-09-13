@@ -57,7 +57,7 @@ def keep_alive():
 # On Render, set these as Environment Variables in the service dashboard
 # (Settings -> Environment). The literal values below are only used as a
 # local/Termux fallback if the env var isn't set.
-TOKEN = os.environ.get('BOT_TOKEN', '8727251343:AAEdIcVmY99ZAsUhvK0mU_0Dyar3ZdEmetE')
+TOKEN = os.environ.get('BOT_TOKEN', '8727251343:AAF41cYPe4XYGYDa4TigI2OhhusrWI2McaU')
 OWNER_ID = int(os.environ.get('OWNER_ID', '8590705407'))
 ADMIN_ID = int(os.environ.get('ADMIN_ID', '8631530135'))
 YOUR_USERNAME = os.environ.get('YOUR_USERNAME', '@eoruo') # Without the leading @ where used as a link
