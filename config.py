@@ -19,7 +19,7 @@ BOT_TOKEN = "8727251343:AAGJQRQEsqQFKYTcCrkbboSkc4jgJ4SYRm4"
 OWNER_ID = 8590705407
 
 # The Telegram user ID of your (first) admin. Can be the same as OWNER_ID.
-ADMIN_ID = 0
+ADMIN_ID = 8536019525
 
 # A Telegram channel/group ID where the bot forwards logs to.
 # Must be a negative number for channels/groups, e.g. -1001234567890
