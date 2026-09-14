@@ -55,25 +55,39 @@ def keep_alive():
 # --- End Flask Keep Alive ---
 
 # --- Configuration ---
-# SECURITY: All secrets/IDs MUST be set as Environment Variables in the
-# Render dashboard (Settings -> Environment). There are NO hardcoded
-# fallback secrets anymore -- the process refuses to start if any required
-# value is missing, instead of silently running with a leaked credential.
+# You can set these two ways:
+#   1) Edit config.py directly (simplest -- just fill in your values there)
+#   2) Set them as Environment Variables (Render -> Settings -> Environment)
+# Environment variables take priority if both are set, so you can still use
+# Render's env vars later without touching this file again.
+try:
+    import config as _user_config
+except ImportError:
+    _user_config = None
+
 def _require_env(name):
     value = os.environ.get(name)
+    if not value and _user_config is not None:
+        value = getattr(_user_config, name, None)
     if not value:
         raise SystemExit(
-            f"❌ Missing required environment variable: {name}. "
-            f"Set it in Render -> Settings -> Environment before starting the bot."
+            f"❌ Missing required value: {name}. "
+            f"Set it in config.py, or as an environment variable, before starting the bot."
         )
     return value
+
+def _optional_config(name, default=None):
+    value = os.environ.get(name)
+    if not value and _user_config is not None:
+        value = getattr(_user_config, name, None)
+    return value if value else default
 
 TOKEN = _require_env('BOT_TOKEN')
 OWNER_ID = int(_require_env('OWNER_ID'))
 ADMIN_ID = int(_require_env('ADMIN_ID'))
 LOG_CHANNEL_ID = int(_require_env('LOG_CHANNEL_ID'))  # all bot logs are forwarded here
-YOUR_USERNAME = os.environ.get('YOUR_USERNAME', '@eoruo')  # Without the leading @ where used as a link
-UPDATE_CHANNEL = os.environ.get('UPDATE_CHANNEL', '@eskpt')
+YOUR_USERNAME = _optional_config('YOUR_USERNAME', '@eoruo')  # Without the leading @ where used as a link
+UPDATE_CHANNEL = _optional_config('UPDATE_CHANNEL', '@eskpt')
 
 def _tg_link(handle: str) -> str:
     """Turn '@handle', 'handle', or an already-full t.me/https link into a
@@ -94,10 +108,10 @@ IROTECH_DIR = os.path.join(BASE_DIR, 'inf') # Assuming this name is intentional
 IS_TERMUX = os.path.exists('/data/data/com.termux')
 
 # --- MongoDB Setup (replaces the old sqlite3 file DB) ---
-# On Render, set MONGO_URI as an Environment Variable, e.g. an Atlas SRV string:
+# Set MONGO_URI in config.py or as an env var, e.g. an Atlas SRV string:
 # mongodb+srv://user:pass@cluster.mongodb.net/?retryWrites=true&w=majority
 MONGO_URI = _require_env('MONGO_URI')
-MONGO_DB_NAME = os.environ.get('MONGO_DB_NAME', 'Eratri')
+MONGO_DB_NAME = _optional_config('MONGO_DB_NAME', 'Eratri')
 
 try:
     mongo_client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=10000)
@@ -138,9 +152,10 @@ bot_locked = False
 # free_mode = False # Removed free_mode
 
 # ACCESS CONTROL: as requested, bot deploys are restricted to admins/owner only
-# by default. Set ADMIN_ONLY_UPLOADS=false in env vars if you ever want to
-# open uploads to regular (non-admin) users again.
-ADMIN_ONLY_UPLOADS = os.environ.get('ADMIN_ONLY_UPLOADS', 'true').strip().lower() != 'false'
+# by default. Set ADMIN_ONLY_UPLOADS = False in config.py (or the env var
+# ADMIN_ONLY_UPLOADS=false) if you ever want to open uploads to regular
+# (non-admin) users again.
+ADMIN_ONLY_UPLOADS = str(_optional_config('ADMIN_ONLY_UPLOADS', 'true')).strip().lower() != 'false'
 
 # RATE LIMITING: simple per-user cooldown so one user can't spam uploads /
 # heavy commands and hammer the host. {user_id: last_action_timestamp}
