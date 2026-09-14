@@ -12,22 +12,22 @@
 # =============================================================================
 
 # Get this from @BotFather on Telegram (/mybots -> your bot -> API Token)
-BOT_TOKEN = ""
+BOT_TOKEN = "8727251343:AAGJQRQEsqQFKYTcCrkbboSkc4jgJ4SYRm4"
 
 # Your own Telegram user ID (the main owner of this host). Get it from
 # @userinfobot on Telegram.
-OWNER_ID = 0
+OWNER_ID = 8590705407
 
 # The Telegram user ID of your (first) admin. Can be the same as OWNER_ID.
 ADMIN_ID = 0
 
 # A Telegram channel/group ID where the bot forwards logs to.
 # Must be a negative number for channels/groups, e.g. -1001234567890
-LOG_CHANNEL_ID = 0
+LOG_CHANNEL_ID = -1003932194408
 
 # Your MongoDB Atlas connection string (Database -> Connect -> Drivers).
 # Example: mongodb+srv://myuser:mypassword@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
-MONGO_URI = ""
+MONGO_URI = "mongodb+srv://Eratri:eratri@cluster0.zippnsi.mongodb.net/?appName=Cluster0"
 
 # Optional -- database name inside MongoDB. Leave as-is unless you have a reason to change it.
 MONGO_DB_NAME = "Eratri"
