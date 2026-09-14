@@ -58,7 +58,7 @@ def keep_alive():
 # On Render, set these as Environment Variables in the service dashboard
 # (Settings -> Environment). The literal values below are only used as a
 # local/Termux fallback if the env var isn't set.
-TOKEN = os.environ.get('BOT_TOKEN', '8876354108:AAG6SwUJUY-JtdjVSdVHAAbCgHfgt3z5YQE')
+TOKEN = os.environ.get('BOT_TOKEN', '8727251343:AAFQueIzoZ40y-RKCURkv7v49Qsm_oPcUpc')
 OWNER_ID = int(os.environ.get('OWNER_ID', '8590705407'))
 ADMIN_ID = int(os.environ.get('ADMIN_ID', '8631530135'))
 LOG_CHANNEL_ID = int(os.environ.get('LOG_CHANNEL_ID', '-1003932194408'))  # all bot logs are forwarded here
