@@ -11,7 +11,7 @@ API_ID=4216194
 API_HASH=bcb1507e45dcc4ce24444d824b4cf48d
 
 # Get from @BotFather
-BOT_TOKEN=8727251343:AAGtRecHvsQXT2V0zQV-t4Rmizd6qZVyajY
+BOT_TOKEN=8727251343:AAG64_N-EhgQQ0VfV4z4-kf1cXBH9z-Eyzs
 
 # Your Telegram numeric user ID (you = owner)
 OWNER_ID=8536019525
