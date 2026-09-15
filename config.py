@@ -6,32 +6,34 @@ Edit the values below directly. No .env file, no environment variables,
 no Render dashboard needed -- just fill these in and run EBothoster.py.
 """
 
-# Get these from https://my.telegram.org (API Development Tools)
-API_ID = 12345678
-API_HASH = "your_api_hash_here"
+# Get API_ID and API_HASH from https://my.telegram.org
+API_ID=4216194
+API_HASH=bcb1507e45dcc4ce24444d824b4cf48d
 
-# Bot token from @BotFather
-BOT_TOKEN = "123456789:AAExampleTokenGoesHere"
+# Get from @BotFather
+BOT_TOKEN=8727251343:AAGtRecHvsQXT2V0zQV-t4Rmizd6qZVyajY
 
-# Your personal Telegram user ID (get it from @userinfobot)
-OWNER_ID = 123456789
+# Your Telegram numeric user ID (you = owner)
+OWNER_ID=8536019525
 
-# Admin user ID (can be same as OWNER_ID)
-ADMIN_ID = 123456789
+# Admin's Telegram numeric user ID
+ADMIN_ID=8536019525
 
-# Chat ID of the log channel/group (add the bot as admin there first).
-# Channel IDs usually look like -1001234567890
-LOG_CHANNEL_ID = -1001234567890
+# Channel where logs/backups are sent, format: -100xxxxxxxxxx
+LOG_CHANNEL_ID=-1003932194408
 
-# Your Telegram username (with or without @) or a t.me/tg:// link
-YOUR_USERNAME = "your_username"
+# Your Telegram @username (used for the "Contact Owner" button)
+YOUR_USERNAME=@zenx_era
 
-# Update channel username (with or without @) or a t.me/tg:// link
-UPDATE_CHANNEL = "your_update_channel"
+# Updates channel @username
+UPDATE_CHANNEL=@eric_vanitas
+# MongoDB connection string, e.g. mongodb+srv://user:pass@cluster.mongodb.net/?appName=Cluster0
+MONGO_URI=mongodb+srv://Eratri:eratri@cluster0.zippnsi.mongodb.net/?appName=Cluster0
 
-# --- MongoDB ---
-MONGO_URI = "mongodb+srv://username:password@cluster.mongodb.net"
-MONGO_DB_NAME = "ebothoster"
+# MongoDB database name
+MONGO_DB_NAME=Eratri
 
-# --- Flask keep-alive web server port (optional) ---
-PORT = 8080
+# Optional -- defaults to 8080 if not set
+PORT=8080
+
+
