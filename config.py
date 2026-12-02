@@ -14,10 +14,10 @@ API_HASH= "bcb1507e45dcc4ce24444d824b4cf48d"
 BOT_TOKEN= "8727251343:AAG64_N-EhgQQ0VfV4z4-kf1cXBH9z-Eyzs"
 
 # Your Telegram numeric user ID (you = owner)
-OWNER_ID= "8536019525"
+OWNER_ID= "8590705407"
 
 # Admin's Telegram numeric user ID
-ADMIN_ID= "8536019525"
+ADMIN_ID= "8590705407"
 
 # Channel where logs/backups are sent, format: -100xxxxxxxxxx
 LOG_CHANNEL_ID= "-1003932194408"
