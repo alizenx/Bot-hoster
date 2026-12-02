@@ -31,9 +31,15 @@ UPDATE_CHANNEL= "@eric_vanitas"
 MONGO_URI= "mongodb+srv://Eratri:eratri@cluster0.zippnsi.mongodb.net/?appName=Cluster0"
 
 # MongoDB database name
-MONGO_DB_NAME= "Eratri"
+MONGO_DB_NAME= "Hostify"
 
 # Optional -- defaults to 8080 if not set
 PORT=8080
+# ---- v3 features ----
+AUTO_RESTORE_ON_START = True           # host restart par saare bots Mongo/channel se wapas
+AUTO_RESTART_ENABLED = True            # bot band ho to auto-restart
+AUTO_RESTART_DELAY = 30                # seconds
+AUTO_RESTART_MAX = 15                  # itni baar ...
+AUTO_RESTART_WINDOW = 3600             # ... itne seconds me, uske baad pause
 
 
